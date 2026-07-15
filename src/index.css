@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Lora:wght@400;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* ── Brand Colors ── */
+  --color-brand-orange:      #D97757;
+  --color-brand-deep-orange: #B95A3A;
+  --color-brand-pale-orange: #FBECE4;
+
+  /* ── Neutrals ── */
+  --color-carbon:   #141413;
+  --color-charcoal: #2C2A28;
+  --color-graphite: #4A4945;
+  --color-slate:    #8C8A82;
+  --color-bone:     #E8E6DC;
+  --color-cream:    #FAF9F5;
+
+  /* ── Semantic ── */
+  --color-success:    #2D8A4E;
+  --color-success-bg: #EBF7EF;
+  --color-warning:    #C08B1E;
+  --color-warning-bg: #FEF7E5;
+  --color-error:      #C13030;
+  --color-error-bg:   #FDEAEA;
+  --color-info:       #1A72C2;
+  --color-info-bg:    #E6F1FB;
+
+  /* ── POS Dark Theme ── */
+  --color-pos-bg:      #0F0E0D;
+  --color-pos-surface: #1A1918;
+  --color-pos-border:  #2C2A28;
+  --color-pos-muted:   #5C5A58;
+  --color-pos-faint:   #6A6866;
+
+  /* ── Admin Theme ── */
+  --color-admin-bg:     #0F0E0D;
+  --color-admin-surface:#1A1918;
+
+  /* ── Dark Nav (Seller / Admin Sidebar) ── */
+  --color-dark-active:  #1E1C1A;
+  --color-dark-label:   #4A4845;
+  --color-dark-text:    #C0BDB5;
+  --color-dark-hover:   #242220;
+
+  /* ── Fonts ── */
+  --font-sans:  'Poppins', system-ui, sans-serif;
+  --font-serif: 'Lora', Georgia, serif;
+
+  /* ── Radius ── */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+
+  /* ── Shadows (elevation scale) ── */
+  --shadow-xs:   0 1px 2px rgba(20,20,19,0.04);
+  --shadow-sm:   0 1px 3px rgba(20,20,19,0.06), 0 1px 2px rgba(20,20,19,0.04);
+  --shadow-card: 0 2px 12px rgba(20,20,19,0.06);
+  --shadow-md:   0 4px 16px rgba(20,20,19,0.08);
+  --shadow-lg:   0 8px 40px rgba(20,20,19,0.12);
+  --shadow-xl:   0 16px 56px rgba(20,20,19,0.16);
+
+  /* ── Motion ── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Base Reset — inside @layer base so Tailwind utilities can override ── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'Poppins', system-ui, sans-serif;
+    background: #FAF9F5;
+    color: #2C2A28;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--color-bone); }
+::-webkit-scrollbar-thumb { background: var(--color-slate); border-radius: 2px; }
+
+/* ── POS Dark scrollbar ── */
+.pos-dark ::-webkit-scrollbar-track { background: #2C2A28; }
+.pos-dark ::-webkit-scrollbar-thumb { background: #5C5A58; }
+
+/* ── Hidden scrollbar utility ── */
+.scrollbar-hide { scrollbar-width: none; -ms-overflow-style: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+/* ── Fire button variant — solid dotted fill at rest, breaks apart into dashed dots on hover ──
+   Declared outside any @layer so it wins over Button's BASE transition utilities
+   (same layering trick already used by the utilities above) without editing BASE. */
+.btn-fire {
+  background-image: radial-gradient(var(--color-brand-orange) 40%, transparent 40%);
+  background-size: 0.1em 0.1em;
+  background-position: 0 0;
+  transition:
+    background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out,
+    opacity 160ms ease-out, box-shadow 160ms ease-out, transform 160ms ease-out,
+    background-size 500ms ease-out;
+}
+.btn-fire:hover {
+  background-size: 1.2em 1.2em;
+}
+
+/* ── POS Motion Utilities (structure only — no color) ── */
+@keyframes pos-overlay-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pos-panel-enter {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes pos-item-enter {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.pos-overlay-enter { animation: pos-overlay-fade-in 180ms var(--ease-out); }
+.pos-panel-enter { animation: pos-panel-enter 220ms var(--ease-out); }
+.pos-item-enter { animation: pos-item-enter 180ms var(--ease-out); }

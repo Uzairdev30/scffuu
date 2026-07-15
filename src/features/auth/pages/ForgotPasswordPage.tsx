@@ -1,0 +1,82 @@
+import { useNavigate } from 'react-router-dom';
+import { ArrowLeft, Mail, KeyRound, ShieldCheck, Clock, AlertTriangle } from 'lucide-react';
+import { usePageTitle } from '@/hooks/usePageTitle';
+import { useForgotPassword } from '@/hooks/auth/useForgotPassword';
+import { Button } from '@/components/comman/ui/Button';
+import { Input } from '@/components/comman/ui/Input';
+import { SolvexoLogo } from '@/components/comman/ui/SolvexoLogo';
+import { useForm } from '@/hooks/useForm';
+import { forgotPasswordSchema, type ForgotPasswordFormData } from '@/utils/validation/schemas';
+import { AuthSplitLayout } from '@/features/auth/components/AuthSplitLayout';
+
+const HIGHLIGHTS = [
+  { Icon: KeyRound,    text: 'Get a secure reset code by email' },
+  { Icon: Clock,       text: 'Codes expire quickly for your safety' },
+  { Icon: ShieldCheck, text: 'Your account stays protected throughout' },
+];
+
+export function ForgotPasswordPage() {
+  const navigate       = useNavigate();
+  usePageTitle('Forgot Password');
+  const forgotPassword = useForgotPassword();
+
+  const { values, errors, set, blur, handleSubmit } = useForm(
+    forgotPasswordSchema,
+    { email: '' },
+    {
+      onSubmit: async (data: ForgotPasswordFormData) => {
+        await forgotPassword.execute(data.email);
+      },
+    },
+  );
+
+  return (
+    <AuthSplitLayout
+      heading="Forgot your way in? No problem."
+      subtext="We'll email you a secure code to get you straight back into your account."
+      highlights={HIGHLIGHTS}
+    >
+      <div className="lg:hidden flex justify-center mb-6">
+        <SolvexoLogo size={32} />
+      </div>
+
+      <div className="size-11 rounded-xl bg-brand-pale-orange flex items-center justify-center mb-4 mx-auto lg:mx-0">
+        <Mail size={19} className="text-brand-orange" />
+      </div>
+
+      <h1 className="text-[22px] font-bold text-carbon mb-1.5 text-center lg:text-left">
+        Forgot your password?
+      </h1>
+      <p className="text-[13px] text-slate mb-6 leading-[1.6] text-center lg:text-left">
+        Enter your email and we'll send you a reset code.
+      </p>
+
+      <div className="mb-5">
+        <Input
+          id="forgot-email"
+          label="Email Address"
+          type="email" placeholder="you@example.com" autoComplete="email"
+          value={values.email} onChange={set('email')} onBlur={blur('email')}
+          onKeyDown={e => e.key === 'Enter' && handleSubmit()}
+          error={errors.email}
+        />
+      </div>
+
+      <Button variant="primary" size="lg" fullWidth onClick={handleSubmit} disabled={forgotPassword.loading}>
+        {forgotPassword.loading ? 'Sending...' : 'Send Reset Code'}
+      </Button>
+
+      {forgotPassword.error && (
+        <div className="flex items-center justify-center gap-2 rounded-lg bg-error-bg px-[14px] py-[10px] mt-3 text-[13px] text-error">
+          <AlertTriangle size={14} className="shrink-0" />
+          <span>{forgotPassword.error}</span>
+        </div>
+      )}
+
+      <button onClick={() => navigate('/login')}
+        className="w-full flex items-center justify-center gap-1.5 text-[12px] text-slate bg-transparent border-none cursor-pointer mt-6 hover:text-charcoal transition-colors">
+        <ArrowLeft size={13} /> Back to Sign In
+      </button>
+    </AuthSplitLayout>
+  );
+}
